@@ -35,12 +35,13 @@ def load_clean() -> pd.DataFrame:
     return clean(load_raw())
 
 
-def split(df: pd.DataFrame, drop_page_values: bool = False):
+def split(df: pd.DataFrame, drop_page_values: bool = False, random_state: int = config.RANDOM_STATE):
     """Three-way stratified split: 60% train, 20% validation, 20% test.
 
     Returns X_train, X_val, X_test, y_train, y_val, y_test.
     Models are fitted on the training set, tuned, compared and given a cutoff
-    on the validation set, and scored once on the test set.
+    on the validation set, and scored once on the test set. `random_state`
+    defaults to the project seed (42); other values give a different split.
     """
     X = df.drop(columns=[config.TARGET])
     if drop_page_values:
@@ -48,8 +49,8 @@ def split(df: pd.DataFrame, drop_page_values: bool = False):
     y = df[config.TARGET].astype(int)
     # First set aside 20% as the test set
     X_rest, X_test, y_rest, y_test = train_test_split(
-        X, y, test_size=0.20, stratify=y, random_state=config.RANDOM_STATE)
+        X, y, test_size=0.20, stratify=y, random_state=random_state)
     # Then split the remaining 80% into 60% train and 20% validation (0.25 x 80% = 20%)
     X_train, X_val, y_train, y_val = train_test_split(
-        X_rest, y_rest, test_size=0.25, stratify=y_rest, random_state=config.RANDOM_STATE)
+        X_rest, y_rest, test_size=0.25, stratify=y_rest, random_state=random_state)
     return X_train, X_val, X_test, y_train, y_val, y_test
