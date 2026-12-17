@@ -1,4 +1,4 @@
-setting,cutoff,share targeted,recall,precision,profit per session ($)
+setting,cutoff,share targeted,recall,precision,profit per session (dollars)
 "Gradient Boosting, with PV: profit-curve cutoff",0.09006189863839285,0.29987709954936503,0.8979057591623036,0.4685792349726776,1.1052847193773043
 "Gradient Boosting, with PV: cutoff 0.5",0.5,0.13969684555510037,0.6335078534031413,0.7096774193548387,0.8517001229004506
 "Gradient Boosting, without PV: profit-curve cutoff",0.09695500389230378,0.5874641540352314,0.900523560209424,0.2398884239888424,0.8217943465792708
