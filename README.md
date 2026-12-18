@@ -1,6 +1,6 @@
 # Predicting Purchases from E-commerce Browsing Sessions
 
-Yuzhou (Lilian) Huang and Mingxi Xiao. Data Bootcamp, NYU Stern, Fall 2026.
+Yuzhou Huang and Mingxi Xiao. Data Bootcamp, NYU Stern, Fall 2026.
 
 This is our final project on predicting whether an online shopping session ends in a purchase, using the UCI Online Shoppers Purchasing Intention dataset. We compare several classification models and ensembles, with and without the `PageValues` variable, and use a profit curve to decide which visitors to target.
 
